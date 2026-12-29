@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Issue – CivicLens</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/complaints.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="report-issue">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">CL</span>
+        <div>Civic<span>Lens</span></div>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="citizen-dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="report-issue.html" class="sidebar-link active">➕ Report New Issue</a>
+        <a href="my-complaints.html" class="sidebar-link">📋 My Complaints</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile & Security</a>
+        <a href="admin-dashboard.html" class="sidebar-link hidden" data-admin-only>🏛️ Admin Console</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="sidebar-user-name" data-user-name>Loading...</div>
+        <div class="sidebar-user-role" data-user-role>Citizen</div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" data-logout-btn>Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open menu">☰</button>
+          <h1>Report a Civic Issue</h1>
+        </div>
+        <a href="my-complaints.html" class="btn btn-outline btn-sm">My Complaints</a>
+      </header>
+
+      <main class="page-content">
+        <div id="report-alert" class="hidden"></div>
+
+        <div class="report-grid">
+          <form id="report-form" class="card" novalidate>
+            <h2 class="card-title mb-2">Issue Details</h2>
+
+            <div class="form-group">
+              <label class="form-label">Evidence Photograph (JPG, PNG, WEBP — max 5 MB)</label>
+              <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+              <div id="upload-zone" class="upload-zone" role="button" tabindex="0">
+                <div style="font-size:1.75rem;">📷</div>
+                <strong>Click to upload a photo of the issue</strong>
+                <div class="text-sm text-muted">Used for department verification and optional Gemma 4 AI analysis.</div>
+              </div>
+              <div id="image-preview-wrap" class="image-preview-wrap hidden">
+                <img id="image-preview" alt="Selected issue preview">
+                <button id="remove-image-btn" type="button" class="btn btn-danger btn-sm" style="position:absolute;top:0.5rem;right:0.5rem;">Remove</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="title" class="form-label">Complaint Title <span class="req">*</span></label>
+              <input id="title" type="text" class="form-control" placeholder="e.g., Large pothole near Main Street crossing" maxlength="150" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="category" class="form-label">Category <span class="req">*</span></label>
+                <select id="category" class="form-control" required>
+                  <option value="">Select category...</option>
+                  <option value="Road Potholes">Road Potholes</option>
+                  <option value="Garbage Problem">Garbage Problem</option>
+                  <option value="Water Leakage">Water Leakage</option>
+                  <option value="Broken Streetlight">Broken Streetlight</option>
+                  <option value="Drainage Problem">Drainage Problem</option>
+                  <option value="Damaged Public Infrastructure">Damaged Public Infrastructure</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="priority" class="form-label">Estimated Priority</label>
+                <select id="priority" class="form-control">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="critical">Critical</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="description" class="form-label">Description <span class="req">*</span></label>
+              <textarea id="description" class="form-control" placeholder="Describe the issue, severity, and any nearby landmark..." maxlength="3000" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;flex-wrap:wrap;">
+                <label class="form-label mb-0">Pin Location on Map <span class="req">*</span></label>
+                <button id="detect-location-btn" type="button" class="btn btn-secondary btn-sm">📍 Detect My Location</button>
+              </div>
+              <div id="report-map" class="map-picker"></div>
+              <div class="form-hint">Click anywhere on the map (or drag the pin) to set exact coordinates.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="location-address" class="form-label">Location / Landmark Address</label>
+              <input id="location-address" type="text" class="form-control" placeholder="Auto-filled from map or enter manually" maxlength="300">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="latitude" class="form-label">Latitude <span class="req">*</span></label>
+                <input id="latitude" type="text" class="form-control" placeholder="Click map to fill" readonly required>
+              </div>
+              <div class="form-group">
+                <label for="longitude" class="form-label">Longitude <span class="req">*</span></label>
+                <input id="longitude" type="text" class="form-control" placeholder="Click map to fill" readonly required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reported-datetime" class="form-label">Date & Time</label>
+              <input id="reported-datetime" type="datetime-local" class="form-control" readonly>
+            </div>
+
+            <button id="submit-complaint-btn" type="submit" class="btn btn-primary btn-lg btn-block">Submit Complaint</button>
+          </form>
+
+          <aside style="display:flex;flex-direction:column;gap:1.25rem;">
+            <section class="ai-panel">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <h2 class="card-title">✨ Gemma 4 AI Assistant</h2>
+                <span class="badge badge-ai">Server-side</span>
+              </div>
+              <p class="text-sm text-muted mt-1">
+                Let Google Gemma 4 analyze your uploaded photo or text to suggest a category, draft a clear description, estimate priority, and check nearby duplicates.
+              </p>
+
+              <div id="ai-alert" class="hidden mt-1"></div>
+
+              <div style="display:grid;gap:0.6rem;margin-top:0.9rem;">
+                <button id="ai-analyze-btn" type="button" class="btn btn-primary btn-block">Analyze Uploaded Photo</button>
+                <button id="ai-classify-btn" type="button" class="btn btn-outline btn-block">Classify Text Description</button>
+              </div>
+
+              <div id="ai-result-box" class="ai-result-box hidden"></div>
+              <button id="apply-ai-btn" type="button" class="btn btn-secondary btn-block btn-sm mt-2 hidden">Apply Suggestions to Form</button>
+              <div id="duplicate-warning-box" class="mt-2 hidden"></div>
+              <p class="form-hint mt-2 mb-0">AI outputs are suggestions only. Always review before submitting.</p>
+            </section>
+
+            <section class="card">
+              <h3 class="card-title mb-1">Tips for Faster Resolution</h3>
+              <ul class="text-sm text-muted" style="padding-left:1.2rem;margin:0;display:grid;gap:0.4rem;">
+                <li>Take a well-lit photo showing the issue and surroundings.</li>
+                <li>Pin the exact spot on the map so crews can locate it quickly.</li>
+                <li>Mention safety hazards (traffic risk, school zone, flooding).</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/complaints.js"></script>
+</body>
+</html>

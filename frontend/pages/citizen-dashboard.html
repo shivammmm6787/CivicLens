@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Dashboard – CivicLens</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/complaints.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="citizen-dashboard">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">CL</span>
+        <div>Civic<span>Lens</span></div>
+      </a>
+      <nav class="sidebar-nav" aria-label="Citizen navigation">
+        <a href="citizen-dashboard.html" class="sidebar-link active">📊 Dashboard</a>
+        <a href="report-issue.html" class="sidebar-link">➕ Report New Issue</a>
+        <a href="my-complaints.html" class="sidebar-link">📋 My Complaints</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile & Security</a>
+        <a href="admin-dashboard.html" class="sidebar-link hidden" data-admin-only>🏛️ Admin Console</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="sidebar-user-name" data-user-name>Loading...</div>
+        <div class="sidebar-user-role" data-user-role>Citizen</div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" data-logout-btn>Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open menu">☰</button>
+          <h1>Citizen Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="report-issue.html" class="btn btn-primary btn-sm">+ Report Issue</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="welcome-banner">
+          <div>
+            <h2>Welcome back, <span data-user-name>Citizen</span>!</h2>
+            <p>Track your reported civic issues, review status updates, or submit a new report with Gemma 4 AI assistance.</p>
+          </div>
+          <a href="report-issue.html" class="btn btn-primary btn-lg">Report New Issue</a>
+        </section>
+
+        <section class="stats-grid" aria-label="Complaint summary statistics">
+          <div class="stat-card accent-teal">
+            <span class="stat-label">Total Complaints</span>
+            <span id="stat-total" class="stat-value">0</span>
+            <span class="stat-meta">All time submissions</span>
+          </div>
+          <div class="stat-card accent-amber">
+            <span class="stat-label">Pending / Under Review</span>
+            <span id="stat-pending" class="stat-value">0</span>
+            <span class="stat-meta">Awaiting action</span>
+          </div>
+          <div class="stat-card accent-blue">
+            <span class="stat-label">In Progress</span>
+            <span id="stat-progress" class="stat-value">0</span>
+            <span class="stat-meta">Assigned & active</span>
+          </div>
+          <div class="stat-card accent-green">
+            <span class="stat-label">Resolved</span>
+            <span id="stat-resolved" class="stat-value">0</span>
+            <span class="stat-meta">Completed issues</span>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recent Complaints</h3>
+                <p class="card-subtitle">Your 5 most recent civic issue reports</p>
+              </div>
+              <a href="my-complaints.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div id="recent-complaints-list">
+              <div class="loading-state"><span class="spinner spinner-dark"></span> Loading complaints...</div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Notifications <span id="sidebar-notif-badge" class="notif-count-badge hidden">0</span></h3>
+                <p class="card-subtitle">Latest updates from departments</p>
+              </div>
+              <button id="mark-all-read-btn" type="button" class="btn btn-ghost btn-sm">Mark all read</button>
+            </div>
+            <div id="notifications-list">
+              <div class="loading-state"><span class="spinner spinner-dark"></span> Loading updates...</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

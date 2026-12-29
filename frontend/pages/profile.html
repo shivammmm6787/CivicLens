@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile & Security – CivicLens</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="profile">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">CL</span>
+        <div>Civic<span>Lens</span></div>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="citizen-dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="report-issue.html" class="sidebar-link">➕ Report New Issue</a>
+        <a href="my-complaints.html" class="sidebar-link">📋 My Complaints</a>
+        <a href="profile.html" class="sidebar-link active">👤 Profile & Security</a>
+        <a href="admin-dashboard.html" class="sidebar-link hidden" data-admin-only>🏛️ Admin Console</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="sidebar-user-name" data-user-name>Loading...</div>
+        <div class="sidebar-user-role" data-user-role>Citizen</div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" data-logout-btn>Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open menu">☰</button>
+          <h1>Profile & Security</h1>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="dashboard-grid">
+          <section class="card">
+            <h2 class="card-title mb-2">Personal Information</h2>
+            <div id="profile-alert" class="hidden"></div>
+            <form id="profile-form">
+              <div class="form-group">
+                <label for="full-name" class="form-label">Full name</label>
+                <input id="full-name" type="text" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email address (read-only)</label>
+                <input id="email" type="email" class="form-control" readonly style="background:var(--surface-subtle);">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phone" class="form-label">Phone</label>
+                  <input id="phone" type="tel" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label for="address" class="form-label">Area / Ward</label>
+                  <input id="address" type="text" class="form-control">
+                </div>
+              </div>
+              <button id="save-profile-btn" type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:1.75rem 0;">
+            <div class="text-sm text-muted" style="display:flex;gap:2rem;flex-wrap:wrap;">
+              <div><strong>Account Role:</strong> <span id="role-display">—</span></div>
+              <div><strong>Member Since:</strong> <span id="joined-display">—</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title mb-2">Change Password</h2>
+            <div id="password-alert" class="hidden"></div>
+            <form id="password-form">
+              <div class="form-group">
+                <label for="current-password" class="form-label">Current password</label>
+                <input id="current-password" type="password" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="new-password" class="form-label">New password</label>
+                <input id="new-password" type="password" class="form-control" placeholder="Min 8 chars, letter + number" required>
+              </div>
+              <div class="form-group">
+                <label for="confirm-new-password" class="form-label">Confirm new password</label>
+                <input id="confirm-new-password" type="password" class="form-control" required>
+              </div>
+              <button id="change-password-btn" type="submit" class="btn btn-secondary btn-block">Update Password</button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

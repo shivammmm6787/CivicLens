@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account – CivicLens</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="register">
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <div>
+        <a href="../index.html" class="brand">
+          <span class="brand-mark">CL</span>
+          <div>Civic<span>Lens</span></div>
+        </a>
+        <h2>Join citizens building smarter neighborhoods.</h2>
+        <p>Create your free citizen account to submit geotagged complaints and track department progress.</p>
+        <ul class="auth-highlights">
+          <li><span>1</span> Automatic unique Complaint IDs</li>
+          <li><span>2</span> Photo validation & Gemma 4 AI triage</li>
+          <li><span>3</span> Password securely hashed with PBKDF2-SHA256</li>
+        </ul>
+      </div>
+      <div class="text-sm" style="color:#94a3b8;">Administrator accounts are provisioned securely by system owners only.</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Create citizen account</h1>
+        <p class="auth-subtitle">Start reporting and tracking local civic issues in seconds.</p>
+
+        <div id="auth-alert" class="hidden"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="full-name" class="form-label">Full name <span class="req">*</span></label>
+            <input id="full-name" type="text" class="form-control" placeholder="Aarav Sharma" autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Email address <span class="req">*</span></label>
+            <input id="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone" class="form-label">Phone (optional)</label>
+              <input id="phone" type="tel" class="form-control" placeholder="+91 9876543210" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label for="address" class="form-label">Area / Ward (optional)</label>
+              <input id="address" type="text" class="form-control" placeholder="Sector 14">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input id="password" type="password" class="form-control" placeholder="Min 8 chars, letter + number" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-toggle-password="password">Show</button>
+            </div>
+            <div class="form-hint">Must be at least 8 characters with at least one letter and one number.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password" class="form-label">Confirm password <span class="req">*</span></label>
+            <input id="confirm-password" type="password" class="form-control" placeholder="Re-enter password" autocomplete="new-password" required>
+          </div>
+
+          <button id="register-btn" type="submit" class="btn btn-primary btn-block btn-lg mt-1">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/register.js"></script>
+</body>
+</html>

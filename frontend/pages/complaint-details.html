@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Details – CivicLens</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/complaints.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="complaint-details">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">CL</span>
+        <div>Civic<span>Lens</span></div>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="citizen-dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="report-issue.html" class="sidebar-link">➕ Report New Issue</a>
+        <a href="my-complaints.html" class="sidebar-link active">📋 My Complaints</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile & Security</a>
+        <a href="admin-dashboard.html" class="sidebar-link hidden" data-admin-only>🏛️ Admin Console</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="sidebar-user-name" data-user-name>Loading...</div>
+        <div class="sidebar-user-role" data-user-role>Citizen</div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" data-logout-btn>Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open menu">☰</button>
+          <h1>Complaint Details</h1>
+        </div>
+        <a href="my-complaints.html" class="btn btn-outline btn-sm">← Back to List</a>
+      </header>
+
+      <main class="page-content">
+        <div id="complaint-detail-content">
+          <div class="loading-state"><span class="spinner spinner-dark"></span> Loading complaint details...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/complaints.js"></script>
+</body>
+</html>

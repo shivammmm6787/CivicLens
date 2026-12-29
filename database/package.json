@@ -1,0 +1,15 @@
+{
+  "name": "civiclens-database",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CivicLens MongoDB connection, validators, indexes, and collection helpers",
+  "scripts": {
+    "init": "node init.js",
+    "seed:departments": "node init.js --departments-only"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mongodb": "^6.13.0"
+  }
+}

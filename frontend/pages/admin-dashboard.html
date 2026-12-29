@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – CivicLens</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/complaints.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-dashboard">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">CL</span>
+        <div>Civic<span>Lens</span></div>
+      </a>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="admin-dashboard.html" class="sidebar-link active">🏛️ Admin Console</a>
+        <a href="citizen-dashboard.html" class="sidebar-link">📊 Citizen View</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile & Security</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="sidebar-user-name" data-user-name>Admin</div>
+        <div class="sidebar-user-role" data-user-role>Administrator</div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" data-logout-btn>Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open menu">☰</button>
+          <h1>Municipal Admin Console</h1>
+        </div>
+        <span class="badge badge-under_review">Authorized Admin</span>
+      </header>
+
+      <main id="main-content" class="page-content">
+        <section class="stats-grid" aria-label="Platform statistics">
+          <div class="stat-card accent-teal">
+            <span class="stat-label">Total Complaints</span>
+            <span id="kpi-total" class="stat-value">0</span>
+            <span class="stat-meta">Across all wards</span>
+          </div>
+          <div class="stat-card accent-amber">
+            <span class="stat-label">Needs Action</span>
+            <span id="kpi-pending" class="stat-value">0</span>
+            <span class="stat-meta">Pending / Under Review</span>
+          </div>
+          <div class="stat-card accent-green">
+            <span class="stat-label">Resolution Rate</span>
+            <span id="kpi-resolved" class="stat-value">0%</span>
+            <span class="stat-meta">Resolved complaints</span>
+          </div>
+          <div class="stat-card accent-blue">
+            <span class="stat-label">Registered Citizens</span>
+            <span id="kpi-users" class="stat-value">0</span>
+            <span class="stat-meta">Active community users</span>
+          </div>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="Admin dashboard sections">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="complaints">All Complaints</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="analytics">Analytics</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="map">City Map View</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="users">Manage Users</button>
+        </div>
+
+        <section data-tab-panel="complaints" role="tabpanel" class="card">
+          <div class="filter-bar">
+            <input id="admin-search" type="search" class="form-control" aria-label="Search complaints" placeholder="Search ID, title, citizen, or address...">
+            <select id="admin-filter-category" class="form-control" aria-label="Filter by category">
+              <option value="">All Categories</option>
+              <option value="Road Potholes">Road Potholes</option>
+              <option value="Garbage Problem">Garbage Problem</option>
+              <option value="Water Leakage">Water Leakage</option>
+              <option value="Broken Streetlight">Broken Streetlight</option>
+              <option value="Drainage Problem">Drainage Problem</option>
+              <option value="Damaged Public Infrastructure">Damaged Public Infrastructure</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="admin-filter-status" class="form-control" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="under_review">Under Review</option>
+              <option value="in_progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button id="admin-filter-btn" type="button" class="btn btn-primary">Filter</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Issue & Reporter</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Department</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-complaints-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section data-tab-panel="analytics" class="hidden">
+          <div class="analytics-grid">
+            <div class="card">
+              <h3 class="card-title mb-2">Complaints by Category</h3>
+              <div id="category-bars"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-title mb-2">Complaints by Status</h3>
+              <div id="status-bars"></div>
+            </div>
+          </div>
+        </section>
+
+        <section data-tab-panel="map" class="card hidden">
+          <h3 class="card-title mb-1">Live Complaints Map</h3>
+          <p class="text-sm text-muted mb-2">Color-coded pins: Amber (Pending), Purple (Under Review), Blue (In Progress), Green (Resolved), Red (Rejected).</p>
+          <div id="admin-issues-map" class="admin-map-frame"></div>
+        </section>
+
+        <section data-tab-panel="users" class="card hidden">
+          <h3 class="card-title mb-2">Registered Accounts</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Manage Complaint Modal -->
+  <div id="manage-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-complaint-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-complaint-title" class="card-title">Manage Complaint</h2>
+        <button id="modal-close-btn" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <form id="manage-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modal-status" class="form-label">Status</label>
+            <select id="modal-status" class="form-control">
+              <option value="pending">Pending</option>
+              <option value="under_review">Under Review</option>
+              <option value="in_progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modal-priority" class="form-label">Priority</label>
+            <select id="modal-priority" class="form-control">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="modal-department" class="form-label">Assign Department</label>
+          <select id="modal-department" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label for="modal-note" class="form-label">Official Update Note</label>
+          <textarea id="modal-note" class="form-control" placeholder="Message sent to the citizen's timeline and notifications..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.65rem;">
+          <button id="modal-cancel-btn" type="button" class="btn btn-outline">Cancel</button>
+          <button id="modal-save-btn" type="submit" class="btn btn-primary">Save Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

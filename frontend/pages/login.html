@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – CivicLens</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="login">
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <div>
+        <a href="../index.html" class="brand">
+          <span class="brand-mark">CL</span>
+          <div>Civic<span>Lens</span></div>
+        </a>
+        <h2>Better cities start with clearer signals.</h2>
+        <p>Sign in to report civic issues, receive real-time resolution updates, or manage municipal workflows.</p>
+        <ul class="auth-highlights">
+          <li><span>✓</span> Server-side session & CSRF security</li>
+          <li><span>✓</span> Gemma 4 AI image & priority assistance</li>
+          <li><span>✓</span> Live Leaflet.js complaint mapping</li>
+        </ul>
+      </div>
+      <div class="text-sm" style="color:#94a3b8;">© CivicLens Smart City Platform</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="auth-subtitle">Sign in to your CivicLens citizen or administrator account.</p>
+
+        <div id="auth-alert" class="hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email" class="form-label">Email address <span class="req">*</span></label>
+            <input id="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <div class="password-row">
+              <label for="password" class="form-label mb-0">Password <span class="req">*</span></label>
+              <a href="forgot-password.html">Forgot password?</a>
+            </div>
+            <div class="password-wrap">
+              <input id="password" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" data-toggle-password="password">Show</button>
+            </div>
+          </div>
+
+          <button id="login-btn" type="submit" class="btn btn-primary btn-block btn-lg mt-2">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+          Don't have an account? <a href="register.html">Create a citizen account</a><br>
+          <a href="../index.html" style="display:inline-block;margin-top:0.65rem;color:var(--text-muted);font-weight:500;">← Back to Home</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

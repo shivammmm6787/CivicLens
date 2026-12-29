@@ -1,0 +1,38 @@
+# Environment variables & secrets (NEVER commit these)
+.env
+.env.local
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Uploaded user files (keep folder structure via .gitkeep)
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node dependencies & builds
+node_modules/
+dist/
+frontend/dist/
+
+# Logs
+*.log
+logs/

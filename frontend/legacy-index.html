@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicLens – AI-Powered Smart Civic Issue Reporting</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="landing">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">CL</span>
+        <div>Civic<span>Lens</span></div>
+      </a>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#categories">Issues</a>
+        <a href="#live-map">Live Map</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions">
+        <a href="pages/login.html" class="btn btn-outline-light btn-sm">Sign In</a>
+        <a href="pages/register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-pill">AI-Powered Smart City Platform</span>
+          <h1>Report Civic Issues. <span>Track Real Progress.</span></h1>
+          <p>
+            CivicLens connects citizens directly with municipal departments. Snap a photo, pin the
+            location on OpenStreetMap, let Gemma 4 AI assist with categorization and priority, and
+            track every step until resolution.
+          </p>
+          <div class="hero-cta">
+            <a href="pages/register.html" class="btn btn-primary btn-lg">Report an Issue</a>
+            <a href="#live-map" class="btn btn-outline-light btn-lg">Explore Live Map</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#fff;font-size:1.05rem;">City Operations Pulse</strong>
+            <span class="badge badge-ai">Live Feed</span>
+          </div>
+          <p class="text-sm" style="color:#94a3b8;margin-top:0.35rem;">
+            Real-time MongoDB-backed civic reporting connected to municipal departments.
+          </p>
+          <div class="hero-card-stats">
+            <div class="hero-stat">
+              <strong id="landing-live-count">0</strong>
+              <span>Reported Issues</span>
+            </div>
+            <div class="hero-stat">
+              <strong>7</strong>
+              <span>Civic Categories</span>
+            </div>
+            <div class="hero-stat">
+              <strong>AI</strong>
+              <span>Gemma 4 Assisted</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24/7</strong>
+              <span>Status Tracking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for Transparent, Fast Civic Action</h2>
+          <p>Everything citizens and city administrators need in one secure, modern platform.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🤖</div>
+            <h3>Gemma 4 AI Inspection</h3>
+            <p class="text-sm text-muted">Upload a photo and receive instant suggestions for category, title, description, priority, and nearby duplicates.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📍</div>
+            <h3>Interactive City Maps</h3>
+            <p class="text-sm text-muted">Pin exact coordinates with Leaflet.js & OpenStreetMap using GPS detection or drag-and-drop markers.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🛡️</div>
+            <h3>Enterprise-Grade Security</h3>
+            <p class="text-sm text-muted">Werkzeug password hashing, MongoDB server-side sessions, HttpOnly cookies, CSRF tokens, and strict RBAC.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📈</div>
+            <h3>Real-Time Status Timeline</h3>
+            <p class="text-sm text-muted">Follow every complaint from Pending to Under Review, In Progress, and Resolved with official notes.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🏛️</div>
+            <h3>Department Routing</h3>
+            <p class="text-sm text-muted">Administrators assign issues directly to Roads, Sanitation, Water, Lighting, Drainage, or Public Works.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔔</div>
+            <h3>Citizen Notifications</h3>
+            <p class="text-sm text-muted">Automatic notifications alert citizens whenever their complaint status changes or gets assigned.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <h2>What You Can Report</h2>
+          <p>Seven dedicated categories mapped straight to municipal departments.</p>
+        </div>
+        <div class="category-grid">
+          <div class="category-chip"><span>🚧</span> Road Potholes</div>
+          <div class="category-chip"><span>🗑️</span> Garbage Problem</div>
+          <div class="category-chip"><span>💧</span> Water Leakage</div>
+          <div class="category-chip"><span>💡</span> Broken Streetlight</div>
+          <div class="category-chip"><span>🌊</span> Drainage Problem</div>
+          <div class="category-chip"><span>🏗️</span> Damaged Infrastructure</div>
+          <div class="category-chip"><span>📍</span> Other Civic Issues</div>
+          <div class="category-chip" style="background:var(--teal-50);border-color:#99f6e4;color:var(--teal-700);"><span>✨</span> AI Auto-Detection</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="live-map" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Live Civic Issues Map</h2>
+          <p>Anonymized locations of issues reported by citizens through CivicLens.</p>
+        </div>
+        <div id="public-city-map" class="public-map-frame"></div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section" style="background:var(--surface);border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <h2>How CivicLens Works</h2>
+          <p>From spotting a problem to seeing it fixed in four simple steps.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Capture & Pin</h3>
+            <p class="text-sm text-muted">Upload a clear photo and select the exact street location on the interactive map.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>AI Assist & Review</h3>
+            <p class="text-sm text-muted">Let Gemma 4 suggest category, description, and priority. Review and adjust before submitting.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Municipal Triage</h3>
+            <p class="text-sm text-muted">Admins verify the report, assign the right department, and update status with notes.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3>Track to Resolution</h3>
+            <p class="text-sm text-muted">Receive real-time notifications and inspect the full audit timeline until closed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>CivicLens</strong> — AI-Powered Smart Civic Issue Reporting Platform</div>
+      <div>Built with HTML5, CSS3, Vanilla JS, Flask, PyMongo, MongoDB Atlas, Gemma 4 AI & Leaflet.js</div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

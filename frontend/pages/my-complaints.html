@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Complaints – CivicLens</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/complaints.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="my-complaints">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">CL</span>
+        <div>Civic<span>Lens</span></div>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="citizen-dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="report-issue.html" class="sidebar-link">➕ Report New Issue</a>
+        <a href="my-complaints.html" class="sidebar-link active">📋 My Complaints</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile & Security</a>
+        <a href="admin-dashboard.html" class="sidebar-link hidden" data-admin-only>🏛️ Admin Console</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="sidebar-user-name" data-user-name>Loading...</div>
+        <div class="sidebar-user-role" data-user-role>Citizen</div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" data-logout-btn>Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open menu">☰</button>
+          <h1>My Complaints</h1>
+        </div>
+        <a href="report-issue.html" class="btn btn-primary btn-sm">+ Report Issue</a>
+      </header>
+
+      <main class="page-content">
+        <div class="card mb-2">
+          <div class="filter-bar mb-0">
+            <input id="filter-search" type="search" class="form-control" placeholder="Search by ID, title, or address...">
+            <select id="filter-category" class="form-control">
+              <option value="">All Categories</option>
+              <option value="Road Potholes">Road Potholes</option>
+              <option value="Garbage Problem">Garbage Problem</option>
+              <option value="Water Leakage">Water Leakage</option>
+              <option value="Broken Streetlight">Broken Streetlight</option>
+              <option value="Drainage Problem">Drainage Problem</option>
+              <option value="Damaged Public Infrastructure">Damaged Public Infrastructure</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="filter-status" class="form-control">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="under_review">Under Review</option>
+              <option value="in_progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button id="apply-filters-btn" type="button" class="btn btn-primary">Filter</button>
+          </div>
+          <div id="complaints-total-label" class="text-sm text-muted mt-1"></div>
+        </div>
+
+        <div id="my-complaints-list">
+          <div class="loading-state"><span class="spinner spinner-dark"></span> Loading complaints...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/complaints.js"></script>
+</body>
+</html>
