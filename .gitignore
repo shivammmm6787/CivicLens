@@ -36,3 +36,5 @@ frontend/dist/
 # Logs
 *.log
 logs/
+
+.wrangler/

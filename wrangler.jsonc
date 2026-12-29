@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "civiclens",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2025-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./frontend",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "ENV": "production",
+    "DATABASE_NAME": "civiclens"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "civiclens-db",
+      "database_id": "ae43e1be-1549-40ce-8129-3570192e6ff5"
+    }
+  ]
+}
