@@ -763,11 +763,21 @@ export default {
       }
 
       if (request.method === "GET") {
-        const row = await env.DB.prepare(
-          "SELECT * FROM complaints WHERE (id = ? OR complaint_id = ?) AND user_id = ?"
-        )
-          .bind(identifier, identifier, session.user_id)
+        const me = await env.DB.prepare("SELECT role FROM users WHERE id = ?")
+          .bind(session.user_id)
           .first();
+        const isAdmin = me?.role === "admin";
+        const row = isAdmin
+          ? await env.DB.prepare(
+              "SELECT * FROM complaints WHERE id = ? OR complaint_id = ?"
+            )
+              .bind(identifier, identifier)
+              .first()
+          : await env.DB.prepare(
+              "SELECT * FROM complaints WHERE (id = ? OR complaint_id = ?) AND user_id = ?"
+            )
+              .bind(identifier, identifier, session.user_id)
+              .first();
         if (!row) {
           return apiError("Complaint not found.", 404, corsHeaders);
         }
@@ -928,6 +938,9 @@ export default {
           "SELECT category, COUNT(*) as count FROM complaints GROUP BY category"
         ).all();
         const userCountRow = await env.DB.prepare("SELECT COUNT(*) as count FROM users").first();
+        const citizenCountRow = await env.DB.prepare(
+          "SELECT COUNT(*) as count FROM users WHERE role = 'citizen'"
+        ).first();
         const byStatus = {};
         let totalComplaints = 0;
         for (const r of statusRows || []) {
@@ -939,12 +952,20 @@ export default {
         for (const r of catRows || []) {
           byCategory[r.category] = Number(r.count || 0);
         }
+        const resolvedCount = Number(byStatus.resolved || 0);
+        const resolutionRate = totalComplaints > 0 ? Math.round((resolvedCount / totalComplaints) * 100) : 0;
         return apiSuccess(
           {
-            total_complaints: totalComplaints,
-            total_users: Number(userCountRow?.count || 0),
-            by_status: byStatus,
-            by_category: byCategory,
+            complaints: {
+              total: totalComplaints,
+              by_status: byStatus,
+              by_category: byCategory,
+              resolution_rate: resolutionRate,
+            },
+            users: {
+              total: Number(userCountRow?.count || 0),
+              citizens: Number(citizenCountRow?.count || 0),
+            },
           },
           "Analytics loaded.",
           200,
