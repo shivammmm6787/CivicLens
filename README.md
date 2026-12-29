@@ -6,7 +6,22 @@ CivicLens connects citizens with municipal authorities to report, track, and res
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript (Fetch API, DOM Manipulation), Leaflet.js + OpenStreetMap
 - **Backend:** Python, Flask, Flask Blueprints, REST API, PyMongo, Werkzeug, Pillow
 - **Database:** MongoDB Atlas (7 collections with indexes, validators, and TTL expiry)
-- **AI:** Google Gemini API (`google-genai` SDK, backend-only)
+- **AI:** **Gemma 4** via the Google Gemini API (`google-genai` SDK, backend-only)
+
+## AI Integration (Gemma 4)
+
+CivicLens uses **Gemma 4** (hosted through the Google Gemini API, e.g., `gemma-4-31b-it` / `gemma-4-26b-a4b-it`) to assist citizens when reporting civic issues:
+
+- **Image & Issue Detection:** Analyses uploaded photographs and citizen descriptions on the backend (`backend/services/ai_service.py` / `backend/src/services/gemmaService.js`).
+- **Auto-Fill & Triage:** Suggests the issue title, description, category, priority level, and responsible municipal department so citizens can review and submit faster.
+- **Secure Backend-Only Calls:** Your `GEMINI_API_KEY` stays strictly on the server in `.env` and is never exposed to the frontend.
+- **Graceful Fallback:** If the API key is missing or the hosted model is temporarily unavailable, the platform falls back safely so complaint submission still works.
+
+Configure the model in `.env`:
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemma-4-31b-it
+```
 
 ## Quick Start (Windows PowerShell)
 
